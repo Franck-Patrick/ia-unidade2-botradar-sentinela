@@ -85,7 +85,7 @@ with aba1:
         fig = px.pie(cont, names="tipo", values="count", hole=0.55, color="tipo",
                      color_discrete_map=CORES_TIPO, title="Quem está no dataset")
         fig.update_layout(legend=dict(orientation="h", y=-0.1))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     with d:
         amostra = df.sample(3000, random_state=1)
         fig = px.scatter(amostra, x=amostra["seguindo"] + 1, y=amostra["seguidores"] + 1, color="tipo",
@@ -93,7 +93,7 @@ with aba1:
                          labels={"x": "Seguindo (escala log)", "y": "Seguidores (escala log)"},
                          title="Seguidores × Seguindo — cada ponto é uma conta")
         fig.update_traces(marker=dict(size=5))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     st.subheader("Como cada tipo de conta se comporta (mediana)")
     escolha = st.selectbox("Atributo", ["curtidas", "tweets", "seguidores", "seguindo", "razao_seguidores",
@@ -102,7 +102,7 @@ with aba1:
     fig = px.bar(med, x="tipo", y=escolha, color="tipo", color_discrete_map=CORES_TIPO, text_auto=".3s",
                  labels={escolha: core.ATRIBUTOS[escolha], "tipo": ""})
     fig.update_layout(showlegend=False, height=360)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.info("💡 Repare em **Curtidas dadas**: humanos curtem muito, quase nenhum bot curte nada. "
             "Os modelos vão descobrir isso sozinhos.")
 
@@ -112,7 +112,7 @@ with aba2:
     tabela = pd.DataFrame({n: {k: r[k] for k in ["Acurácia", "Precisão", "Recall", "F1", "ROC-AUC"]}
                            for n, r in resultados.items()}).T
     st.dataframe(tabela.style.format("{:.2%}").highlight_max(axis=0, color="#1f6f5c"),
-                 use_container_width=True)
+                 width="stretch")
 
     cols = st.columns(2)
     for col, (nome, r) in zip(cols, resultados.items()):
@@ -123,7 +123,7 @@ with aba2:
                             title=f"Matriz de confusão — {nome}")
             fig.update_layout(coloraxis_showscale=False, height=330)
             fig.update_traces(textfont_size=20)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
             st.caption(f"❌ {m[0, 1]} humanos acusados de bot · ❌ {m[1, 0]} bots que escaparam")
 
     e, d = st.columns(2)
@@ -138,7 +138,7 @@ with aba2:
         fig.update_layout(title="Curva ROC", xaxis_title="Taxa de falsos positivos",
                           yaxis_title="Taxa de verdadeiros positivos", height=420,
                           legend=dict(x=0.35, y=0.1))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     with d:
         imp = pd.concat({n: core.importancias(m) for n, m in modelos.items()}, axis=1).reset_index()
         imp = imp.melt(id_vars="index", var_name="Modelo", value_name="Importância")
@@ -147,7 +147,7 @@ with aba2:
                      color_discrete_map=CORES_MODELO, category_orders={"index": ordem[::-1]},
                      title="O que cada modelo mais olha", labels={"index": ""})
         fig.update_layout(height=420, legend=dict(orientation="h", y=-0.15))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     st.subheader("Acerto por tipo de conta")
     teste = df.loc[X_te.index]
@@ -159,7 +159,7 @@ with aba2:
     fig = px.bar(pd.DataFrame(linhas), x="Tipo", y="Acerto", color="Modelo", barmode="group",
                  color_discrete_map=CORES_MODELO, text_auto=".1%", range_y=[0.9, 1.0])
     fig.update_layout(height=360)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     if st.button("🔁 Rodar validação cruzada (5 folds)"):
         X_all, y_all = df[list(core.ATRIBUTOS)], df["bot"]
@@ -177,7 +177,7 @@ with aba3:
         st.session_state.perfil = "🙂 Humano típico"
     botoes = st.columns(len(core.PERFIS))
     for b, nome in zip(botoes, core.PERFIS):
-        if b.button(nome, use_container_width=True):
+        if b.button(nome, width="stretch"):
             st.session_state.perfil = nome
             for k, v in core.PERFIS[nome].items():
                 st.session_state[f"in_{k}"] = v
@@ -225,7 +225,7 @@ with aba3:
                        "steps": [{"range": [0, 50], "color": "#16302d"}, {"range": [50, 100], "color": "#3a1d22"}],
                        "threshold": {"line": {"color": "white", "width": 3}, "value": 50}}))
             fig.update_layout(height=260, margin=dict(t=70, b=10, l=25, r=25))
-            g.plotly_chart(fig, use_container_width=True)
+            g.plotly_chart(fig, width="stretch")
         p_rf = modelos["Random Forest"].predict_proba(conta)[0, 1]
         if p_rf >= 0.5:
             st.error(f"### 🤖 Veredito: **BOT** ({p_rf:.0%})")
@@ -242,7 +242,7 @@ with aba3:
                          labels={"impacto": "", "atributo": "", "color": ""})
             fig.update_layout(height=260, margin=dict(t=40, b=10), legend=dict(orientation="h", y=-0.2))
             fig.update_xaxes(showticklabels=False)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
 # ---------------------------------------------------------------- 4. jogo
 with aba4:
@@ -252,10 +252,10 @@ with aba4:
     if "rodada" not in st.session_state:
         st.session_state.rodada, st.session_state.revelar = 0, False
     c1, c2, _ = st.columns([1, 1, 3])
-    if c1.button("🎲 Sortear 6 contas", use_container_width=True):
+    if c1.button("🎲 Sortear 6 contas", width="stretch"):
         st.session_state.rodada += 1
         st.session_state.revelar = False
-    if c2.button("👀 Revelar", use_container_width=True, type="primary"):
+    if c2.button("👀 Revelar", width="stretch", type="primary"):
         st.session_state.revelar = True
 
     # amostra equilibrada: 3 humanos e 3 bots, embaralhados

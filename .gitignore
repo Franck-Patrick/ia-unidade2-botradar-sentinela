@@ -2,5 +2,3 @@
 __pycache__/
 *.pyc
 .DS_Store
-# modelo treinado (~260 MB): passa do limite de 100 MB do GitHub, cada um gera com treinar_distilbert.py
-projeto2_chatbot/modelo_distilbert/
