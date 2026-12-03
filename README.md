@@ -33,6 +33,16 @@ streamlit run app.py
 
 ---
 
+## 🧪 Testes automatizados
+
+```bash
+./tests/rodar.sh          # tudo (≈ 3 min na 1ª vez, já com instalação)
+./tests/rodar.sh bots     # só o BotRadar
+./tests/rodar.sh cloud    # só o CloudCast
+```
+Cria o ambiente sozinho (`tests/.venv`), testa o núcleo de ML (métricas, divisão treino/teste, ausência de vazamento,
+perfis do roteiro, autoscaler) e abre cada app em modo headless clicando em todos os botões e controles.
+
 ## 🎬 Roteiro da demonstração ao vivo
 
 **BotRadar** (≈ 3 min)
