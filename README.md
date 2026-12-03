@@ -38,14 +38,14 @@ streamlit run app.py
 **BotRadar** (≈ 3 min)
 1. Aba **Os dados** → donut e gráfico de dispersão; troque o atributo para *Curtidas dadas*.
 2. Aba **Os modelos** → placar, matrizes de confusão, importância dos atributos.
-3. Aba **Detector** → clique 🙂 *Humano típico* (0%), 👻 *Seguidor falso* (100%), e por fim 🥸 *Bot disfarçado* (cai para ~3%) — *"basta o bot curtir posts para enganar o modelo"*.
+3. Aba **Detector** → clique 🙂 *Humano típico* (0%), 👻 *Seguidor falso* (100%), e por fim 🥸 *Bot disfarçado* (cai para ~2%) — *"basta o bot curtir posts para enganar o modelo"*.
 4. Aba **Caça aos bots** → 🎲 sorteie, **a turma vota**, clique 👀 Revelar.
 
 **CloudCast** (≈ 3 min)
 1. Aba **Os dados** → curva da CPU ao longo do dia e autocorrelação (“o passado prevê o futuro”).
 2. Aba **Os modelos** → placar (Ingênuo × RL × RF × Híbrido); clique em *Comparar todos os horizontes*.
 3. Aba **Previsão ao vivo** → arraste o *Momento do dia* e leia “agora / previsto / aconteceu”; 🎲 sorteie outra VM.
-4. Aba **Autoscaler** → reativa × preditiva: a sobrecarga cai pela metade com a mesma capacidade; mexa na margem.
+4. Aba **Autoscaler** → reativa × preditiva: com margem de 20% a sobrecarga cai ~40–50% (ex.: 1,5% → 0,75% em 5 min) com a mesma capacidade; mexa na margem.
 
 ## Fontes dos dados
 - Cresci-2017 — Bot Repository (Botometer/OSoMe, Indiana University): https://botometer.osome.iu.edu/bot-repository
