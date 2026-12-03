@@ -16,7 +16,16 @@ Pré-requisito: **Python 3.10 a 3.13** instalado (marque "Add to PATH" no instal
 1. Dê dois cliques em `projeto1_bots\iniciar.bat` → o navegador abre o BotRadar.
 2. Dê dois cliques em `projeto2_cloud\iniciar.bat` → o navegador abre o CloudCast.
 
-Mac/Linux: `./iniciar.sh` dentro de cada pasta.
+## ▶️ Como rodar (Mac / Linux)
+
+Pré-requisito: **Python 3.10 a 3.13** (`python3 --version`).
+
+```bash
+./projeto1_bots/iniciar.sh     # abre o BotRadar no navegador
+./projeto2_cloud/iniciar.sh    # abre o CloudCast no navegador
+```
+Na 1ª vez o script cria o ambiente (`.venv`) e instala as dependências; nas seguintes abre em segundos.
+Se der "permission denied": `chmod +x projeto1_bots/iniciar.sh projeto2_cloud/iniciar.sh`.
 
 Manual (qualquer sistema):
 ```bash
